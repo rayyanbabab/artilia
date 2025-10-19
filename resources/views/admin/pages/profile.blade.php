@@ -92,6 +92,52 @@
         {{-- Profile Form --}}
         <div class="col-span-2 space-y-6">
 
+            {{-- Update Email --}}
+            <div class="rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="border-b border-gray-200 px-6 py-4">
+                    <h3 class="text-lg font-medium text-gray-900">Update Email</h3>
+                    <p class="text-sm text-gray-600">Ubah alamat email Anda dengan konfirmasi password</p>
+                </div>
+
+                <form action="{{ route('admin.profile.update-email') }}" method="POST" class="p-6 space-y-6">
+                    @csrf
+                    @method('PATCH')
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Baru</label>
+                            <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}"
+                                   class="w-full rounded-md border-gray-300 shadow-sm focus:border-gray-900 focus:ring-gray-900 sm:text-sm"
+                                   placeholder="Masukkan email baru">
+                            @error('email')
+                                <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="current_password_email" class="block text-sm font-medium text-gray-700 mb-2">Password Saat Ini</label>
+                            <input type="password" name="current_password" id="current_password_email"
+                                   class="w-full rounded-md border-gray-300 shadow-sm focus:border-gray-900 focus:ring-gray-900 sm:text-sm"
+                                   placeholder="Masukkan password saat ini">
+                            @error('current_password')
+                                <p class="text-sm text-red-600 mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit"
+                                class="inline-flex items-center bg-gray-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-800 focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                            <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M5 13l4 4L19 7" />
+                            </svg>
+                            Update Email
+                        </button>
+                    </div>
+                </form>
+            </div>
+
             {{-- Edit Profile --}}
             <div class="rounded-xl border border-gray-200 bg-white shadow-sm">
                 <div class="border-b border-gray-200 px-6 py-4">
@@ -151,25 +197,6 @@
                 </form>
             </div>
 
-            {{-- Hapus Akun --}}
-            <div class="rounded-xl border border-red-200 bg-red-50 shadow-sm">
-                <div class="px-6 py-4 border-b border-red-200">
-                    <h3 class="text-lg font-medium text-red-700">Hapus Akun</h3>
-                    <p class="text-sm text-red-600">Tindakan ini tidak dapat dibatalkan.</p>
-                </div>
-                <form action="{{ route('admin.profile.destroy') }}" method="POST" class="p-6">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" onclick="return confirm('Apakah Anda yakin ingin menghapus akun ini?')"
-                            class="inline-flex items-center bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-red-700 focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
-                        <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                        Hapus Akun
-                    </button>
-                </form>
-            </div>
         </div>
     </div>
 </div>

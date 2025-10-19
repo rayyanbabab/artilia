@@ -104,6 +104,9 @@
 
 <body class="bg-gray-50 min-h-screen">
 
+    <!-- Mobile Hamburger Menu (outside sidebar container) -->
+    @include('admin.components.mobile-hamburger')
+
     <!-- Sidebar -->
     <aside class="sidebar-container">
         @include('admin.components.sidebar-new')
